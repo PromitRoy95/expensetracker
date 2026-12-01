@@ -4,53 +4,41 @@
         <title>Thymeleaf Demo</title>
         <!-- Thymeleaf -->
         <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
-        <style>
-            .content {
-                margin-left: 250px;
-                padding: 2rem;
-            }
-        </style>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
     </head>
     <body>
-        <div th:insert="~{fragments/navbar :: navbar}"></div>
+        <div th:insert="~{fragments/navbar :: navbar('expenses')}"></div>
         <div class="content">
             <h1>My expenditures</h1>
 
-            <table class="table table-striped">
-                <th>
-                    Amount
-                </th>
-                <th>
-                    Category
-                </th>
-                <tr>
-                    <td>1230</td>
-                    <td>FOOD</td>
-                </tr>
-                <tr>
-                    <td>234</td>
-                    <td>RENT</td>
-                </tr>
-                <tr>
-                    <td>200</td>
-                    <td>Phone recharge</td>
-                </tr>
-                <tr>
-                    <td>235</td>
-                    <td>FOOD</td>
-                </tr>
-                <tr>
-                    <td>1000</td>
-                    <td>MOVIE TICKET</td>
-                </tr>
+            <table class="table table-striped" id="expenseTable">
+                <thead>
+                    <tr>
+                        <th>
+                            Id
+                        </th>
+                        <th>
+                            Amount
+                        </th>
+                        <th>
+                            Category
+                        </th>
+                        <th>
+                            Date
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+                
             </table>
             <nav aria-label="Page navigation example">
                 <ul class="pagination">
-                    <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-                    <li class="page-item"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><button class="page-link" onclick="page_previous()">Previous</a></li>
+                <!--    <li class="page-item"><a class="page-link" href="#">1</a></li>
                     <li class="page-item"><a class="page-link" href="#">2</a></li>
-                    <li class="page-item"><a class="page-link" href="#">3</a></li>
-                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li> -->
+                    <li class="page-item"><button class="page-link" onclick="page_next()">Next</a></li>
                 </ul>
             </nav>
             <table class="table">
@@ -71,4 +59,41 @@
             <button class="btn btn-primary">Go</a>
         </div>  
     </body>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            /*const response = await fetch('/api/expenses');
+            const expenses = await response.json();
+            console.log(expenses);*/
+            fetch("api/expenses")
+                .then(response => response.json())
+                .then(expenses => {
+                    const rows = expenses
+                        .map(expense => `
+                            <tr>
+                                <td>${expense.id}</td>
+                                <td>${expense.amount}</td>
+                                <td>${expense.category}</td>
+                                <td>${expense.date}</td>
+                            </tr>
+                        `).join("");
+
+                    document.querySelector("#expenseTable tbody").innerHTML = rows;
+                });
+        });
+
+        var current_page = 1;
+        function expensesPage(page) {
+            
+        }
+        function page_previous() {
+            if(current_page - 1 == 0)
+                return;
+            current_page--;
+            console.log("fetch previous page " + current_page);
+        }
+        function page_next() {
+            current_page++;
+            console.log("fetch next page " + current_page);
+        }
+    </script>
 </html>

@@ -1,0 +1,9 @@
+.content {
+    margin-left: 200px;
+    padding: 2rem;
+}
+
+.navbar-active {
+    color: black;
+    background-color: aquamarine;
+}

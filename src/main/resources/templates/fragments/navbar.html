@@ -1,6 +1,6 @@
-<nav th:fragment="navbar" class="sidebar position-fixed top-0 start-0 vh-100 bg-dark">
+<nav th:fragment="navbar(activePage)" class="sidebar position-fixed top-0 start-0 vh-100 bg-dark" style="width: 200px;padding-top: 1rem;">
     <div class="nav flex-column">
-        <a class="nav-link text-white" href="home">Dashboard</a>
-        <a class="nav-link text-white" href="expenses">View Expenses</a>
+        <a class="nav-link" href="home" th:classappend="${activePage == 'dashboard'} ? 'navbar-active':'text-white'">Dashboard</a>
+        <a class="nav-link" href="expenses" th:classappend="${activePage == 'expenses'} ? 'navbar-active':'text-white'">View Expenses</a>
     </div>
 </nav>
