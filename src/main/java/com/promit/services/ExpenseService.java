@@ -17,4 +17,8 @@ public class ExpenseService {
     public List<Expense> getAllExpenses() {
         return repository.findAll();
     }
+
+    public List<Expense> getExpensePage(Long page) {
+        return repository.getExpensePage(page);
+    }
 }

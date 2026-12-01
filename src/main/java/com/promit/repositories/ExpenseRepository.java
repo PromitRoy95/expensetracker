@@ -33,4 +33,23 @@ public class ExpenseRepository {
             rs.getString("CATEGORY_NAME")
             ));
     }
+
+    public List<Expense> getExpensePage(Long page) {
+        String sql = "SELECT " +
+                        "  e.EXPENSE_ID, " + 
+                        "  e.EXPENSE_AMOUNT, " +
+                        "  e.EXPENSE_DATE, " +
+                        "  c.CATEGORY_NAME " +
+                        "FROM mydb.EXPENSES e " +
+                        "JOIN mydb.EXPENSE_CATEGORY c ON e.CATEGORY_ID = c.CATEGORY_ID " +
+                        "ORDER BY e.EXPENSE_DATE LIMIT 1 OFFSET " + (page-1);
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> 
+        new Expense(
+            rs.getLong("EXPENSE_ID"),
+            rs.getBigDecimal("EXPENSE_AMOUNT"),
+            rs.getDate("EXPENSE_DATE"),
+            rs.getString("CATEGORY_NAME")
+            ));
+    }
 }

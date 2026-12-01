@@ -60,11 +60,9 @@
         </div>  
     </body>
     <script>
-        document.addEventListener('DOMContentLoaded', async () => {
-            /*const response = await fetch('/api/expenses');
-            const expenses = await response.json();
-            console.log(expenses);*/
-            fetch("api/expenses")
+        var current_page = 1;
+        function expensesPage(page) {
+            fetch("api/expenses/" + current_page)
                 .then(response => response.json())
                 .then(expenses => {
                     const rows = expenses
@@ -79,21 +77,21 @@
 
                     document.querySelector("#expenseTable tbody").innerHTML = rows;
                 });
-        });
+        };
 
-        var current_page = 1;
-        function expensesPage(page) {
-            
-        }
         function page_previous() {
             if(current_page - 1 == 0)
                 return;
             current_page--;
-            console.log("fetch previous page " + current_page);
+            expensesPage(current_page);
         }
         function page_next() {
             current_page++;
-            console.log("fetch next page " + current_page);
+            expensesPage(current_page);
         }
+        document.addEventListener('DOMContentLoaded', async () => {
+            expensesPage(current_page);
+        });
+
     </script>
 </html>

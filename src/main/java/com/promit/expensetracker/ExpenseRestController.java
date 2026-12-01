@@ -17,17 +17,16 @@ import com.promit.services.ExpenseService;
 
 @RestController 
 @Controller 
-public class APIController {
+public class ExpenseRestController {
 
     private final ExpenseService service;
     
-    public APIController(ExpenseService service) {
+    public ExpenseRestController(ExpenseService service) {
         this.service = service;
     }
 
     @RequestMapping("/api/expenses/{page}")
     public List<Expense> getExpensePage(@PathVariable Long page) {
-        System.out.println(page);
-        return service.getAllExpenses();
+        return service.getExpensePage(page);
     }
 }
