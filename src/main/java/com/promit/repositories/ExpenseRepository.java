@@ -42,7 +42,7 @@ public class ExpenseRepository {
                         "  c.CATEGORY_NAME " +
                         "FROM mydb.EXPENSES e " +
                         "JOIN mydb.EXPENSE_CATEGORY c ON e.CATEGORY_ID = c.CATEGORY_ID " +
-                        "ORDER BY e.EXPENSE_DATE LIMIT 1 OFFSET " + (page-1);
+                        "ORDER BY e.EXPENSE_DATE LIMIT 10 OFFSET " + (page-1);
 
         return jdbcTemplate.query(sql, (rs, rowNum) -> 
         new Expense(

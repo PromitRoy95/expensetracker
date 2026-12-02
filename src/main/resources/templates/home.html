@@ -46,25 +46,43 @@
         </div>
     </body>
     <script>
-        const ctx = document.getElementById('myChart');
-
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-            labels: ['Jan', 'Feb', 'March', 'April', 'May', 'June'],
-            datasets: [{
-                label: 'Amount of money spent',
-                data: [12, 19, 3, 5, -2, 3],
-                borderWidth: 1
-            }]
-            },
-            options: {
-            scales: {
-                y: {
-                beginAtZero: true
-                }
-            }
-            }
+        
+        function getBarChartData() {
+            fetch("api/chartdata")
+                .then(response => response.json())
+                .then(responseJson => {
+                    const labels = [];
+                    const data = [];
+                    responseJson.forEach(element => {
+                        labels.push(element.label);
+                        data.push(element.data);
+                    });
+                    console.log(labels);
+                    console.log(data);
+                    const ctx = document.getElementById('myChart');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Amount of money spent',
+                            data: data,
+                            borderWidth: 1
+                        }]
+                        },
+                        options: {
+                        scales: {
+                            y: {
+                            beginAtZero: true
+                            }
+                        }
+                        }
+                    });
+                });
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            getBarChartData();
         });
+        
     </script>
 </html>
