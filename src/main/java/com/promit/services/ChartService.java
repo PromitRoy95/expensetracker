@@ -16,4 +16,8 @@ public class ChartService {
     public List<BarChartData> getBarChartData() {
         return chartRepository.getBarData();
     }
+
+    public List<BarChartData> getPieChartData() {
+        return chartRepository.getPieData();
+    }
 }

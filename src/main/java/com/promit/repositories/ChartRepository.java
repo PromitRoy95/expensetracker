@@ -26,4 +26,17 @@ public class ChartRepository {
             new BarChartData(rs.getString("MONTH"), rs.getLong("TOTAL_EXPENSE"))
         );
     }
+
+    public List<BarChartData> getPieData() {
+        String sql = "SELECT " + 
+                "    c.CATEGORY_ID, " +
+                "    c.CATEGORY_NAME, " +
+                "    SUM(e.EXPENSE_AMOUNT) AS TOTAL_EXPENSE " +
+                " FROM mydb.EXPENSE_CATEGORY c " +
+                " JOIN mydb.EXPENSES e ON c.CATEGORY_ID = e.CATEGORY_ID" +
+                " GROUP BY c.CATEGORY_ID;";
+        return jdbcTemplate.query(sql, (rs, rowNum) -> 
+            new BarChartData(rs.getString("CATEGORY_NAME"), rs.getLong("TOTAL_EXPENSE"))
+        );
+    }
 }

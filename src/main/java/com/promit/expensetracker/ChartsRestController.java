@@ -18,8 +18,13 @@ public class ChartsRestController {
         this.chartService = chartService;
     }
 
-    @RequestMapping("api/chartdata")
+    @RequestMapping("api/chartdata/bar")
     public List<BarChartData> getBarChartData() {
         return chartService.getBarChartData();
+    }
+
+    @RequestMapping("api/chartdata/pie")
+    public List<BarChartData> getPieChartData() {
+        return chartService.getPieChartData();
     }
 }

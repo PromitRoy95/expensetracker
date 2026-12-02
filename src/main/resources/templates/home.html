@@ -11,8 +11,13 @@
         <div class="content">
             <h2>Dashboard</h2>
             <p>Some insights into your monthly expenditures</p>
-            <div style="width: 30rem; height: 20rem;">
-                <canvas id="myChart"></canvas>
+            <div class="row">
+                <div class="col" style="height: 20rem;">
+                    <canvas id="pieChart"></canvas>
+                </div>
+                <div class="col" style="height: 20rem;">
+                    <canvas id="barChart"></canvas>
+                </div>
             </div>
             <form>
                 <label>Enter new expense</label>
@@ -46,9 +51,43 @@
         </div>
     </body>
     <script>
-        
+        function getPieChartData() {
+            fetch("api/chartdata/pie")
+                .then(response => response.json())
+                .then(responseJson => {
+                    const labels = [];
+                    const data = [];
+                    
+                    responseJson.forEach(element => {
+                        labels.push(element.label);
+                        data.push(element.data);
+                    });
+
+                    const ctx = document.getElementById('pieChart');
+                    new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Expenses by category',
+                                data: data,
+                                backgroundColor: [
+                                'rgb(255, 99, 132)',
+                                'rgb(54, 162, 235)',
+                                'rgb(255, 205, 86)',
+                                'rgb(255, 223, 186)',
+                                'rgb(255, 255, 186)',
+                                'rgb(186, 255, 201)',
+                                'rgb(186, 225, 255)'
+                                ],
+                                hoverOffset: 4
+                            }]
+                        }
+                    });
+                })
+        }
         function getBarChartData() {
-            fetch("api/chartdata")
+            fetch("api/chartdata/bar")
                 .then(response => response.json())
                 .then(responseJson => {
                     const labels = [];
@@ -59,7 +98,7 @@
                     });
                     console.log(labels);
                     console.log(data);
-                    const ctx = document.getElementById('myChart');
+                    const ctx = document.getElementById('barChart');
                     new Chart(ctx, {
                         type: 'bar',
                         data: {
@@ -81,6 +120,7 @@
                 });
         }
         document.addEventListener('DOMContentLoaded', async () => {
+            getPieChartData();
             getBarChartData();
         });
         
