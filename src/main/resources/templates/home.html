@@ -45,12 +45,30 @@
                         </div>
                     </div>
                 
-                <button class="btn btn-primary">Enter new expense</button>
+                <button class="btn btn-primary" onclick="save()">Enter new expense</button>
             </form>
             <span></span>
         </div>
     </body>
     <script>
+        async function save() {
+            const expense = {
+                amount: document.getElementById("new_amount").value,
+                date: document.getElementById("new_expensedate").value,
+                categoryId: 2
+            };
+            const response = await fetch("/api/expenses/create", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(expense)
+            });
+            const result = await response.text();
+            console.log(result);
+
+        }
+
         function getPieChartData() {
             fetch("api/chartdata/pie")
                 .then(response => response.json())

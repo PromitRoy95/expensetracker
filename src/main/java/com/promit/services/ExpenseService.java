@@ -21,4 +21,8 @@ public class ExpenseService {
     public List<Expense> getExpensePage(Long page) {
         return repository.getExpensePage(page);
     }
+
+    public int saveExpense(Long amount, String date, Long category_id) {
+        return repository.save(amount, date, category_id);
+    }
 }

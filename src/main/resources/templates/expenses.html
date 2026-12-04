@@ -61,6 +61,23 @@
     </body>
     <script>
         var current_page = 1;
+        function createExpense() {
+            const expense = {
+                amount: 100.00,
+                date: "2026-12-3",
+                
+            }
+            fetch("/api/expenses/create", {
+                method: "POST",
+                headers: {
+                    "Content-Type":"application/json"
+                },
+                body: JSON.stringify(expense)
+            })
+                .then(response => response.text())
+                .then(data => console.log(data))
+                .catch(error => console.error(error));
+        }
         function expensesPage(page) {
             fetch("api/expenses/" + current_page)
                 .then(response => response.json())

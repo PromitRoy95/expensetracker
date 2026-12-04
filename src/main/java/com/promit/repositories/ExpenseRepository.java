@@ -1,5 +1,6 @@
 package com.promit.repositories;
 
+import java.sql.Date;
 import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -51,5 +52,11 @@ public class ExpenseRepository {
             rs.getDate("EXPENSE_DATE"),
             rs.getString("CATEGORY_NAME")
             ));
+    }
+
+    // date in the format 2026-01-01
+    public int save(Long amount, String date, Long category_id) {
+        String sql = "INSERT INTO mydb.EXPENSES(EXPENSE_AMOUNT,EXPENSE_DATE,CATEGORY_ID) VALUES (?,?,?)";
+        return jdbcTemplate.update(sql, amount, date, category_id);
     }
 }
