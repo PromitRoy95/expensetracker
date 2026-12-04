@@ -83,12 +83,13 @@
                 .then(response => response.json())
                 .then(expenses => {
                     const rows = expenses
-                        .map(expense => `
+                        .map(expense => 
+                        `
                             <tr>
                                 <td>${expense.id}</td>
                                 <td>${expense.amount}</td>
                                 <td>${expense.category}</td>
-                                <td>${expense.date}</td>
+                                <td>${new Date(expense.date).toLocaleDateString("en-GB")}</td>
                             </tr>
                         `).join("");
 
