@@ -1,9 +1,12 @@
 package com.promit.services;
 
+import java.math.BigDecimal;
+import java.sql.Date;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 import com.promit.models.Expense;
+import com.promit.models.ExpenseCategory;
 import com.promit.repositories.ExpenseRepository;
 
 @Service 
@@ -22,7 +25,7 @@ public class ExpenseService {
         return repository.getExpensePage(page);
     }
 
-    public int saveExpense(Long amount, String date, Long category_id) {
+    public int saveExpense(BigDecimal amount, Date date, Long category_id) {
         return repository.save(amount, date, category_id);
     }
 }

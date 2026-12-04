@@ -1,6 +1,5 @@
 package com.promit.expensetracker;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -15,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.promit.models.Expense;
+import com.promit.models.ExpenseCategory;
+import com.promit.services.ExpenseCategoryService;
 import com.promit.services.ExpenseService;
 
 //import com.promit.entities.Expense;
@@ -24,9 +25,11 @@ import com.promit.services.ExpenseService;
 public class ExpenseRestController {
 
     private final ExpenseService service;
+    private final ExpenseCategoryService expenseCategoryService;
     
-    public ExpenseRestController(ExpenseService service) {
+    public ExpenseRestController(ExpenseService service, ExpenseCategoryService expenseCategoryService) {
         this.service = service;
+        this.expenseCategoryService = expenseCategoryService;
     }
 
     @RequestMapping("/api/expenses/{page}")
@@ -39,6 +42,12 @@ public class ExpenseRestController {
         System.out.println(expense.getAmount());
         System.out.println(expense.getDate());
         System.out.println(expense.getCategoryId());
+        service.saveExpense(expense.getAmount(), expense.getDate(), expense.getCategoryId());
         return ResponseEntity.ok("Expense saved");
+    }
+
+    @RequestMapping ("api/categories")
+    public List<ExpenseCategory> getExpenseCategories() {
+        return expenseCategoryService.getExpenseCategories();
     }
 }

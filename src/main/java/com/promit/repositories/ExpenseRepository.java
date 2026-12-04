@@ -1,11 +1,14 @@
 package com.promit.repositories;
 
+import java.math.BigDecimal;
+import java.sql.Date;
 import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import com.promit.models.Expense;
+import com.promit.models.ExpenseCategory;
 
 @Repository 
 public class ExpenseRepository {
@@ -54,7 +57,7 @@ public class ExpenseRepository {
     }
 
     // date in the format 2026-01-01
-    public int save(Long amount, String date, Long category_id) {
+    public int save(BigDecimal amount, Date date, Long category_id) {
         String sql = "INSERT INTO mydb.EXPENSES(EXPENSE_AMOUNT,EXPENSE_DATE,CATEGORY_ID) VALUES (?,?,?)";
         return jdbcTemplate.update(sql, amount, date, category_id);
     }
